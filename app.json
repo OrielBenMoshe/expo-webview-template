@@ -1,28 +1,90 @@
 {
   "expo": {
-    "name": "expo-webview-app",
+    "name": "חפצי חיים בגיא צלמוות",
     "slug": "expo-webview-app",
-    "version": "1.0.0",
-    "orientation": "portrait",
+    "version": "1.0.2",
+    "orientation": "default",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#000000"
     },
+    "assetBundlePatterns": [
+      "assets/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app needs access to camera to enable video features",
+        "UIRequiresFullScreen": true
+      },
+      "bundleIdentifier": "com.oriel.bm.expowebviewapp"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#000000"
+      },
+      "package": "com.oriel.bm.expowebviewapp",
+      "permissions": [
+        "CAMERA",
+        "android.permission.CAMERA"
+      ],
+      "softwareKeyboardLayoutMode": "pan",
+      "navigationBarColor": "#000000",
+      "statusBar": {
+        "backgroundColor": "#000000",
+        "barStyle": "light-content"
+      },
+      "enableProguardInReleaseBuilds": true,
+      "enableShrinkResources": true,
+      "jsEngine": "hermes",
+      "windowSoftInputMode": "adjustResize",
+      "immersive": true,
+      "systemNavigationBar": {
+        "backgroundColor": "#000000",
+        "barStyle": "light-content",
+        "immersive": true,
+        "visible": false
+      },
+      "buildType": "apk",
+      "enableHermes": true,
+      "enableDexGuard": true,
+      "enableSeparateBuildPerCPUArchitecture": true,
+      "minifyEnabled": true,
+      "proguardFiles": [
+        "proguard-rules.pro"
+      ],
+      "useNextNotificationsApi": false,
+      "targetSdkVersion": 33,
+      "compileSdkVersion": 33,
+      "optimize": {
+        "enabled": true,
+        "removeUnusedCode": true,
+        "removeUnusedResources": true,
+        "shrinkResources": true,
+        "minifyEnabled": true,
+        "proguardFiles": [
+          "proguard-rules.pro"
+        ]
       }
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "e6a3f82a-6c0f-46b0-b2be-65ea7e4fb68f"
+      }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera."
+        }
+      ]
+    ]
   }
 }

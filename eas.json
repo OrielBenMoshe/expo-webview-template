@@ -1,0 +1,51 @@
+{
+  "cli": {
+    "version": ">= 5.9.1",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "preview": {
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease",
+        "withoutCredentials": true
+      }
+    },
+    "lite": {
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease",
+        "withoutCredentials": true,
+        "distribution": "internal",
+        "env": {
+          "NODE_ENV": "production"
+        }
+      }
+    },
+    "local": {
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease",
+        "withoutCredentials": true,
+        "distribution": "internal",
+        "releaseChannel": "local",
+        "env": {
+          "NODE_ENV": "production"
+        }
+      }
+    },
+    "updated": {
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease",
+        "withoutCredentials": true,
+        "distribution": "internal",
+        "releaseChannel": "updated",
+        "env": {
+          "NODE_ENV": "production"
+        }
+      }
+    }
+  }
+} 
+
