@@ -1,36 +1,26 @@
 import { WebView } from 'react-native-webview';
-import { View, StyleSheet, StatusBar, RefreshControl, ScrollView, ActivityIndicator, KeyboardAvoidingView, Platform, AppState } from 'react-native';
+import { View, StyleSheet, StatusBar, ActivityIndicator, KeyboardAvoidingView, Platform, AppState } from 'react-native';
 import { Camera } from 'expo-camera';
-import { useEffect, useState, useCallback, useRef } from 'react';
-import injectedScript from './webview-inject';
+import { useEffect, useState, useRef } from 'react';
+import injectedScript from './webview/inject';
 
 const PULL_TO_REFRESH_CONFIG = {
-  threshold: 200,
-  holdTime: 1000,
-  minDragDistance: 10,
-  maxHorizontalDrag: 20,
-  maxScrollTopPosition: 100
+  minDragDistance: 10
 };
 
 export default function App() {
-  const [hasPermission, setHasPermission] = useState(null);
-  const [refreshing, setRefreshing] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [isDragging, setIsDragging] = useState(false);
   const [isInitialLoad, setIsInitialLoad] = useState(true);
   const webViewRef = useRef(null);
   const appState = useRef(AppState.currentState);
 
   useEffect(() => {
     (async () => {
-      const { status } = await Camera.requestCameraPermissionsAsync();
-      setHasPermission(status === 'granted');
+      await Camera.requestCameraPermissionsAsync();
     })();
 
-    // מאזין למצב האפליקציה (רקע או קדמה)
     const subscription = AppState.addEventListener('change', nextAppState => {
       if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
-        // האפליקציה חזרה לקדמה אחרי שהייתה ברקע
         console.log('App has come to the foreground!');
       }
       appState.current = nextAppState;
@@ -41,19 +31,11 @@ export default function App() {
     };
   }, []);
 
-  const onRefresh = useCallback(() => {
-    if (!isDragging) {
-      setRefreshing(true);
-      webViewRef.current?.reload();
-      setRefreshing(false);
-    }
-  }, [isDragging]);
-
   const handleMessage = (event) => {
     try {
       const data = JSON.parse(event.nativeEvent.data);
       if (data?.type === 'dragState' && typeof data?.isDragging === 'boolean') {
-        setIsDragging(data.isDragging);
+        // לא נדרש עדכון סטייט
       }
     } catch (error) {
       console.error('Error parsing message:', error);
@@ -61,22 +43,11 @@ export default function App() {
   };
 
   return (
-    <KeyboardAvoidingView 
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}
-    >
+    <View style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#000000" />
-      <ScrollView
-        contentContainerStyle={styles.scrollView}
-        refreshControl={
-          <RefreshControl 
-            refreshing={refreshing} 
-            onRefresh={onRefresh} 
-            enabled={!isDragging}
-            progressViewOffset={50}
-            tintColor="#ffffff"
-          />
-        }
+      <KeyboardAvoidingView 
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ flex: 1 }}
       >
         <WebView 
           ref={webViewRef}
@@ -91,7 +62,6 @@ export default function App() {
           allowsInlineMediaPlayback={true}
           mediaPlaybackRequiresUserAction={false}
           allowsFullscreenVideo={true}
-          decelerationRate="normal"
           startInLoadingState={true}
           onLoadStart={() => setIsLoading(true)}
           onLoadEnd={() => {
@@ -116,8 +86,8 @@ export default function App() {
             <ActivityIndicator size="large" color="#ffffff" />
           </View>
         )}
-      </ScrollView>
-    </KeyboardAvoidingView>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -126,11 +96,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#000000',
   },
-  scrollView: {
-    flex: 1,
-  },
   webview: {
     flex: 1,
+    minHeight: 0,
+    backgroundColor: '#000000',
   },
   loadingContainer: {
     position: 'absolute',

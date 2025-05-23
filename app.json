@@ -2,7 +2,7 @@
   "expo": {
     "name": "חפצי חיים בגיא צלמוות",
     "slug": "expo-webview-app",
-    "version": "1.0.2",
+    "version": "1.0.5",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "splash": {
