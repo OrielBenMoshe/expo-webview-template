@@ -51,7 +51,12 @@ export const eventHandlers = {
     window.addEventListener('resize', () => {
       const activeElement = document.activeElement;
       if (activeElement && (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA')) {
-        activeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const elementRect = activeElement.getBoundingClientRect();
+        const scrollAmount = elementRect.top - 60; // גלילה 60 פיקסלים למעלה מהאלמנט
+        window.scrollTo({
+          top: window.scrollY + scrollAmount,
+          behavior: 'smooth'
+        });
       }
     });
   `

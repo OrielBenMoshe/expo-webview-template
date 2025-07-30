@@ -2,7 +2,7 @@
   "expo": {
     "name": "חפצי חיים בגיא צלמוות",
     "slug": "expo-webview-app",
-    "version": "1.0.5",
+    "version": "1.0.7",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "splash": {
@@ -31,7 +31,7 @@
         "CAMERA",
         "android.permission.CAMERA"
       ],
-      "softwareKeyboardLayoutMode": "pan",
+      "softwareKeyboardLayoutMode": "adjustPan",
       "navigationBarColor": "#000000",
       "statusBar": {
         "backgroundColor": "#000000",
@@ -40,7 +40,7 @@
       "enableProguardInReleaseBuilds": true,
       "enableShrinkResources": true,
       "jsEngine": "hermes",
-      "windowSoftInputMode": "adjustResize",
+      "windowSoftInputMode": "adjustPan",
       "immersive": true,
       "systemNavigationBar": {
         "backgroundColor": "#000000",
@@ -68,7 +68,8 @@
         "proguardFiles": [
           "proguard-rules.pro"
         ]
-      }
+      },
+      "defaultDevice": "Pixel_Tablet_API_36"
     },
     "web": {
       "favicon": "./assets/favicon.png"

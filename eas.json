@@ -4,24 +4,6 @@
     "appVersionSource": "remote"
   },
   "build": {
-    "preview": {
-      "android": {
-        "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease",
-        "withoutCredentials": true
-      }
-    },
-    "lite": {
-      "android": {
-        "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease",
-        "withoutCredentials": true,
-        "distribution": "internal",
-        "env": {
-          "NODE_ENV": "production"
-        }
-      }
-    },
     "local": {
       "android": {
         "buildType": "apk",
@@ -34,13 +16,12 @@
         }
       }
     },
-    "updated": {
+    "cloud": {
       "android": {
         "buildType": "apk",
         "gradleCommand": ":app:assembleRelease",
-        "withoutCredentials": true,
         "distribution": "internal",
-        "releaseChannel": "updated",
+        "releaseChannel": "production",
         "env": {
           "NODE_ENV": "production"
         }
