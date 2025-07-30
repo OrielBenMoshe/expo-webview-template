@@ -48,16 +48,25 @@ export const eventHandlers = {
   `,
 
   resize: `
+    let resizeTimeout;
+    let initialHeight = window.innerHeight;
+    
     window.addEventListener('resize', () => {
-      const activeElement = document.activeElement;
-      if (activeElement && (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA')) {
-        const elementRect = activeElement.getBoundingClientRect();
-        const scrollAmount = elementRect.top - 60; // גלילה 60 פיקסלים למעלה מהאלמנט
-        window.scrollTo({
-          top: window.scrollY + scrollAmount,
-          behavior: 'smooth'
-        });
-      }
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        const activeElement = document.activeElement;
+        const currentHeight = window.innerHeight;
+        const heightDiff = initialHeight - currentHeight;
+        
+        if (activeElement && (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA') && heightDiff > 100) {
+          const elementRect = activeElement.getBoundingClientRect();
+          const scrollAmount = elementRect.top - 60;
+          window.scrollTo({
+            top: window.scrollY + scrollAmount,
+            behavior: 'smooth'
+          });
+        }
+      }, 150);
     });
   `
 }; 

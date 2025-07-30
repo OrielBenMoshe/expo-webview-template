@@ -2,7 +2,7 @@
   "expo": {
     "name": "חפצי חיים בגיא צלמוות",
     "slug": "expo-webview-app",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "splash": {
@@ -51,7 +51,7 @@
       "buildType": "apk",
       "enableHermes": true,
       "enableDexGuard": true,
-      "enableSeparateBuildPerCPUArchitecture": true,
+      "enableSeparateBuildPerCPUArchitecture": false,
       "minifyEnabled": true,
       "proguardFiles": [
         "proguard-rules.pro"

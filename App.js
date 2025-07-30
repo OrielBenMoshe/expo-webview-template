@@ -1,5 +1,5 @@
 import { WebView } from 'react-native-webview';
-import { View, StyleSheet, StatusBar, ActivityIndicator, AppState } from 'react-native';
+import { View, StyleSheet, StatusBar, ActivityIndicator, KeyboardAvoidingView, Platform, AppState } from 'react-native';
 import { Camera } from 'expo-camera';
 import { useEffect, useState, useRef } from 'react';
 import injectedScript from './webview/inject';
@@ -45,7 +45,10 @@ export default function App() {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#000000" />
-      <View style={{ flex: 1 }}>
+      <KeyboardAvoidingView 
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ flex: 1 }}
+      >
         <WebView 
           ref={webViewRef}
           source={{ uri: 'https://yad-vashem.multidigital.net' }}
@@ -85,7 +88,7 @@ export default function App() {
             <ActivityIndicator size="large" color="#ffffff" />
           </View>
         )}
-      </View>
+      </KeyboardAvoidingView>
     </View>
   );
 }

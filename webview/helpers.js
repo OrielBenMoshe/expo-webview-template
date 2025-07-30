@@ -16,13 +16,19 @@ export const helpers = {
   `,
 
   handleInputFocus: `
+    let focusTimeout;
     function handleInputFocus() {
-      const activeElement = document.activeElement;
-      if (activeElement && (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA')) {
-        setTimeout(() => {
-          activeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 100);
-      }
+      clearTimeout(focusTimeout);
+      focusTimeout = setTimeout(() => {
+        const activeElement = document.activeElement;
+        if (activeElement && (activeElement.tagName === 'INPUT' || activeElement.tagName === 'TEXTAREA')) {
+          // בדוק אם המקלדת נפתחה לפני הגלילה
+          const heightDiff = window.innerHeight - (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+          if (heightDiff > 50) {
+            activeElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }, 200);
     }
   `
 }; 
